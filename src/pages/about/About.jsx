@@ -2,92 +2,10 @@ import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
-import WhyChooseSection from "../components/ui/WhyChoose";
-import PartnersSupporters from "../components/ui/ServiceComponents";
-import TestimonialSection from "../components/ui/TestimonialSection";
-
-const TeamMemberCard = ({ name, designation, imgSrc, socialLinks, delay }) => (
-  <div
-    className="group bg-white rounded-xl shadow-lg overflow-hidden relative cursor-pointer transform transition-all duration-700 hover:-translate-y-2 hover:shadow-2xl"
-    data-aos="fade-up"
-    data-aos-delay={delay}
-  >
-    <div className="relative overflow-hidden">
-      <img
-        src={imgSrc}
-        alt={name}
-        className="w-full h-auto object-cover transform transition duration-700 group-hover:scale-110"
-        loading="lazy"
-      />
-      <div className="absolute inset-0 bg-black bg-opacity-20 opacity-0 group-hover:opacity-100 transition duration-500"></div>
-      <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition duration-500">
-        <div className="flex space-x-4">
-          {socialLinks.map((link, index) => (
-            <a
-              key={index}
-              href={link.url}
-              className="text-white text-2xl hover:text-indigo-400 transition"
-            >
-              <i className={link.iconClass}></i>
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-    <div className="p-5 text-center">
-      <h2 className="text-xl font-bold text-gray-900">{name}</h2>
-      <p className="text-indigo-600 text-sm mt-1">{designation}</p>
-    </div>
-  </div>
-);
-
-const teamData = [
-  {
-    name: "Arita Banson",
-    designation: "Founder & CEO",
-    imgSrc:
-      "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/team-1.jpg",
-    delay: 100,
-    socialLinks: [
-      { name: "Instagram", url: "#", iconClass: "fab fa-instagram" },
-      { name: "Linkedin", url: "#", iconClass: "fab fa-linkedin-in" },
-    ],
-  },
-  {
-    name: "John Doe",
-    designation: "Sr. Developer",
-    imgSrc:
-      "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/team-2.jpg",
-    delay: 200,
-    socialLinks: [
-      { name: "Instagram", url: "#", iconClass: "fab fa-instagram" },
-      { name: "Linkedin", url: "#", iconClass: "fab fa-linkedin-in" },
-    ],
-  },
-  {
-    name: "Arita Doe",
-    designation: "Sr. Designer",
-    imgSrc:
-      "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/team-3.jpg",
-    delay: 300,
-    socialLinks: [
-      { name: "Instagram", url: "#", iconClass: "fab fa-instagram" },
-      { name: "Linkedin", url: "#", iconClass: "fab fa-linkedin-in" },
-    ],
-  },
-  {
-    name: "Banson Doe",
-    designation: "Sr. Manager",
-    imgSrc:
-      "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/team-4.jpg",
-    delay: 400,
-    socialLinks: [
-      { name: "Instagram", url: "#", iconClass: "fab fa-instagram" },
-      { name: "Linkedin", url: "#", iconClass: "fab fa-linkedin-in" },
-    ],
-  },
-];
-
+import WhyChooseSection from "../../components/ui/WhyChoose";
+import PartnersSupporters from "../../components/ui/ExecutivePartners";
+import TestimonialSection from "../../components/ui/TestimonialSection";
+import CustomerSection from "./TeamSection";
 const services = [
   "Web Development",
   "Game Development",
@@ -106,16 +24,13 @@ const AboutUs = () => {
   }, []);
 
   return (
-    <div className="font-sans text-gray-800 bg-gray-50 min-h-screen">
-      {/* Header Section */}
+    <div className="font-sans text-gray-800  min-h-screen">
       <header className="relative overflow-hidden py-20 lg:py-32 bg-white">
         {/* Animated Blue Gradient Blobs Background */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-72 h-72 bg-blue-400 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob top-0 left-0"></div>
           <div className="absolute w-72 h-72 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000 top-10 right-0"></div>
         </div>
-
-        {/* Header Content */}
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1
             className="text-5xl lg:text-7xl font-bold text-gray-900 mb-4"
@@ -144,7 +59,6 @@ const AboutUs = () => {
           </nav>
         </div>
       </header>
-
       {/* About Section */}
       <section className="py-2 lg:py-0 bg-white" data-aos="fade-up">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -203,16 +117,16 @@ const AboutUs = () => {
           </div>
         </div>
       </section>
-
-      {/* Why Choose Section */}
-      <section data-aos="fade-up">
+      <section data-aos="fade-up" className="py-16">
         <WhyChooseSection />
       </section>
-
+      <section>
+        <CustomerSection/>
+      </section>
       {/* Moving Services Marquee */}
       <section
-        className="bg-indigo-600 py-5 overflow-hidden"
-        data-aos="fade-in"
+        className="bg-theme-primary py-4 overflow-hidden"
+        data-aos="fade-up"
         data-aos-delay="200"
       >
         <div className="whitespace-nowrap animate-marquee">
@@ -230,26 +144,6 @@ const AboutUs = () => {
       {/* Partners */}
       <section data-aos="fade-up" data-aos-delay="300">
         <PartnersSupporters />
-      </section>
-
-      {/* Team Section */}
-      <section className="py-20 lg:py-28 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h4 className="text-indigo-600 font-bold mb-2" data-aos="fade-down">
-            Our Team
-          </h4>
-          <h2
-            className="text-4xl lg:text-5xl font-bold text-gray-900 mb-12"
-            data-aos="fade-up"
-          >
-            Meet the Experts
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamData.map((member, index) => (
-              <TeamMemberCard key={index} {...member} />
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* Testimonials */}

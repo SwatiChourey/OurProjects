@@ -1,9 +1,9 @@
 import { createBrowserRouter } from "react-router-dom";
 import Layout from "./components/Layout";
-import HomePage from "./pages/HomePage";
-import AboutUs from "./pages/About";
+import HomePage from "./pages/home/HomePage";
+import AboutUs from "./pages/about/About";
 import Services from "./pages/services/Service";
-import ContactSection from "./pages/ContactSection";
+import ContactSection from "./pages/contact/ContactSection";
 
 const App = createBrowserRouter([
   // {

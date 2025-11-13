@@ -1,68 +1,37 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Instagram, Facebook, Twitter, Linkedin } from "lucide-react";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaTwitter,
+  FaLinkedinIn,
+  FaEnvelope,
+  FaPhoneAlt,
+} from "react-icons/fa";
 
-// Dummy Icons
-const Mail = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect width="20" height="16" x="2" y="4" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-  </svg>
-);
-
-const Phone = (props) => (
-  <svg
-    {...props}
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.67-3.67A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 2 12 12 0 0 0 .7 2.91 1 1 0 0 1-.27 1.25l-2 2a12 12 0 0 0 7.08 7.08l2-2a1 1 0 0 1 1.25-.27A12 12 0 0 0 20 15a2 2 0 0 1 2 2z" />
-  </svg>
-);
-
-const Footer = ({ logoText, purpleColor }) => {
+const Footer = ({ purpleColor }) => {
   const accentColor = purpleColor || "#6259e8";
 
   const quickLinks = [
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Services", href: "/services" },
-    { label: "Blog", href: "/blog" },
     { label: "Contact Us", href: "/contact" },
   ];
 
   const services = [
-    { label: "Web Development", href: "/services/web" },
-    { label: "Digital Marketing", href: "/services/marketing" },
-    { label: "Game Development", href: "/services/game" },
-    { label: "Mobile App Dev", href: "/services/mobile" },
-    { label: "Networking Services", href: "/services/network" },
+    { label: "Web Development", href: "/services" },
+    { label: "Digital Marketing", href: "/services" },
+    { label: "Game Development", href: "/services" },
+    { label: "Mobile App Dev", href: "/services" },
   ];
 
   const socials = [
-    { name: "Instagram", icon: Instagram, href: "#" },
-    { name: "Facebook", icon: Facebook, href: "#" },
-    { name: "Twitter", icon: Twitter, href: "#" },
-    { name: "Linkedin", icon: Linkedin, href: "#" },
+    { name: "Instagram", icon: FaInstagram, href: "#" },
+    { name: "Facebook", icon: FaFacebookF, href: "#" },
+    { name: "Twitter", icon: FaTwitter, href: "#" },
+    { name: "LinkedIn", icon: FaLinkedinIn, href: "#" },
   ];
 
   return (
@@ -71,11 +40,11 @@ const Footer = ({ logoText, purpleColor }) => {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="manrope-regular bg-gray-100 text-gray-700 pt-16 mt-20 border-t border-gray-200"
+      className="bg-indigo-50 text-gray-700 pt-16"
     >
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-12 pb-12">
-          {/* Company Info / Logo */}
+          {/* Company Info */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -91,9 +60,10 @@ const Footer = ({ logoText, purpleColor }) => {
               A forward-thinking digital agency dedicated to innovative design
               and development.
             </p>
+
             <ul className="space-y-1 text-sm pt-2">
               <li className="flex items-center space-x-2">
-                <Mail className="w-4 h-4 text-gray-400" />
+                <FaEnvelope className="w-4 h-4 text-gray-400" />
                 <a
                   href="mailto:Info@weebix.com"
                   className="hover:text-indigo-600 transition duration-150"
@@ -103,7 +73,7 @@ const Footer = ({ logoText, purpleColor }) => {
                 </a>
               </li>
               <li className="flex items-center space-x-2">
-                <Phone className="w-4 h-4 text-gray-400" />
+                <FaPhoneAlt className="w-4 h-4 text-gray-400" />
                 <a
                   href="tel:(+0) 123 456 789"
                   className="hover:text-indigo-600 transition duration-150"
@@ -176,7 +146,7 @@ const Footer = ({ logoText, purpleColor }) => {
               Connect
             </h3>
             <div className="flex space-x-3">
-              {socials.map((social, index) => (
+              {socials.map((social) => (
                 <motion.a
                   key={social.name}
                   href={social.href}
@@ -189,7 +159,7 @@ const Footer = ({ logoText, purpleColor }) => {
                     backgroundColor: accentColor,
                   }}
                   transition={{ type: "spring", stiffness: 200 }}
-                  className="bg-indigo-500 text-white w-10 h-10 flex items-center justify-center rounded-full shadow-md"
+                  className="bg-indigo-500 text-white w-10 h-10 flex items-center justify-center rounded-2xl shadow-md"
                 >
                   <social.icon className="w-5 h-5" />
                 </motion.a>
@@ -216,7 +186,7 @@ const Footer = ({ logoText, purpleColor }) => {
               transition={{ type: "spring", stiffness: 200 }}
               className="text-gray-500"
             >
-             : Developed by{" "}
+              : Developed by{" "}
               <a
                 href="#"
                 target="_blank"

@@ -42,7 +42,7 @@ const fadeUp = {
 
 const WhyChooseSection = () => {
   return (
-    <section className="py-16 px-4 sm:px-6 lg:px-8 min-h-screen flex items-start justify-center bg-gradient-to-b from-white to-indigo-50">
+    <section className="py-16 px-4 sm:px-6  flex items-start justify-center bg-indigo-50">
       <div className="container mx-auto w-full">
         {/* Header Section */}
         <motion.p
@@ -93,17 +93,13 @@ const WhyChooseSection = () => {
         </div>
 
         {/* --- Hidden on Mobile --- */}
-        <motion.section
+        {/* <motion.section
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
           className="hidden md:block container relative bg-white rounded-3xl p-10 mt-16 overflow-hidden border border-indigo-100"
         >
-          {/* Blue Animated Background Lines */}
-          <div className="absolute inset-0 z-0 bg-[radial-gradient(circle_at_center,_#dbeafe_1px,_transparent_1px)] bg-[length:20px_20px] opacity-60 animate-pulse" />
-
-          {/* Globe Icon */}
           <motion.div
             animate={{ rotate: [0, 10, -10, 0] }}
             transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
@@ -111,8 +107,6 @@ const WhyChooseSection = () => {
           >
             <FiGlobe className="w-14 h-14 md:w-16 md:h-16" />
           </motion.div>
-
-          {/* Content */}
           <div className="max-w-3xl relative z-10">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
               Do you want to explore <br />
@@ -125,8 +119,6 @@ const WhyChooseSection = () => {
               et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim
               ipsam voluptatem quia voluptas sit.
             </p>
-
-            {/* Buttons */}
             <div className="flex flex-wrap gap-4">
               {[
                 { label: "Dribbble", href: "#" },
@@ -156,7 +148,7 @@ const WhyChooseSection = () => {
               ))}
             </div>
           </div>
-        </motion.section>
+        </motion.section> */}
       </div>
     </section>
   );

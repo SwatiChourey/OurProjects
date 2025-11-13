@@ -95,16 +95,96 @@ const ContactInfoCard = ({ iconType, title, content, imageSrc }) => (
 const ContactForm = () => {
   const [formData, setFormData] = useState({});
   const [status, setStatus] = useState(null);
+  const [errors, setErrors] = useState({});
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  // Indian phone regex
+  const phoneRegex = /^(\+91[\-\s]?)?[0]?(91)?[6-9]\d{9}$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    // For phone: allow only digits, +, space, and limit to 13 characters total (to allow +91)
+    if (name === "phone") {
+      // prevent typing more than 10 digits (excluding +91 etc.)
+      let numericValue = value.replace(/[^\d+]/g, "");
+      if (numericValue.startsWith("+91")) {
+        if (numericValue.slice(3).replace(/\D/g, "").length > 10) return;
+      } else if (numericValue.length > 10) {
+        return;
+      }
+
+      setFormData({ ...formData, [name]: numericValue });
+
+      // live validation for phone
+      if (!numericValue) {
+        setErrors((prev) => ({ ...prev, phone: "Phone number is required" }));
+      } else if (!phoneRegex.test(numericValue)) {
+        setErrors((prev) => ({
+          ...prev,
+          phone: "Please enter a valid Indian phone number",
+        }));
+      } else {
+        setErrors((prev) => ({ ...prev, phone: "" }));
+      }
+      return;
+    }
+
+    // For email live validation
+    if (name === "email") {
+      setFormData({ ...formData, [name]: value });
+      if (!value) {
+        setErrors((prev) => ({ ...prev, email: "Email is required" }));
+      } else if (!emailRegex.test(value)) {
+        setErrors((prev) => ({
+          ...prev,
+          email: "Please enter a valid email address",
+        }));
+      } else {
+        setErrors((prev) => ({ ...prev, email: "" }));
+      }
+      return;
+    }
+
+    // Other fields
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const validate = () => {
+    const newErrors = {};
+
+    if (!formData.firstname?.trim())
+      newErrors.firstname = "First name is required";
+    if (!formData.lastname?.trim())
+      newErrors.lastname = "Last name is required";
+    if (!formData.subject?.trim()) newErrors.subject = "Subject is required";
+
+    if (!formData.phone) {
+      newErrors.phone = "Phone number is required";
+    } else if (!phoneRegex.test(formData.phone)) {
+      newErrors.phone = "Please enter a valid Indian phone number";
+    }
+
+    if (!formData.email) {
+      newErrors.email = "Email is required";
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!validate()) return;
+
     setStatus("sending");
     setTimeout(() => {
       setStatus("sent");
       setFormData({});
+      setErrors({});
     }, 2000);
   };
 
@@ -118,54 +198,84 @@ const ContactForm = () => {
     >
       <form onSubmit={handleSubmit}>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
-          <input
-            type="text"
-            name="firstname"
-            placeholder="First Name"
-            required
-            className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
-            value={formData.firstname || ""}
-            onChange={handleChange}
-          />
-          <input
-            type="text"
-            name="lastname"
-            placeholder="Last Name"
-            required
-            className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
-            value={formData.lastname || ""}
-            onChange={handleChange}
-          />
-          <input
-            type="text"
-            name="phone"
-            placeholder="Phone"
-            required
-            className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
-            value={formData.phone || ""}
-            onChange={handleChange}
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            required
-            className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
-            value={formData.email || ""}
-            onChange={handleChange}
-          />
-          <input
-            type="text"
-            name="subject"
-            placeholder="Subject"
-            required
-            className="w-full mb-4 md:col-span-2 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
-            value={formData.subject || ""}
-            onChange={handleChange}
-          />
+          <div>
+            <input
+              type="text"
+              name="firstname"
+              placeholder="First Name"
+              required
+              className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
+              value={formData.firstname || ""}
+              onChange={handleChange}
+            />
+            {errors.firstname && (
+              <p className="text-red-500 text-sm mb-3">{errors.firstname}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              type="text"
+              name="lastname"
+              placeholder="Last Name"
+              required
+              className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
+              value={formData.lastname || ""}
+              onChange={handleChange}
+            />
+            {errors.lastname && (
+              <p className="text-red-500 text-sm mb-3">{errors.lastname}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              type="text"
+              name="phone"
+              placeholder="Phone"
+              required
+              className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
+              value={formData.phone || ""}
+              onChange={handleChange}
+            />
+            {errors.phone && (
+              <p className="text-red-500 text-sm mb-3">{errors.phone}</p>
+            )}
+          </div>
+
+          <div>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+              className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
+              value={formData.email || ""}
+              onChange={handleChange}
+            />
+            {errors.email && (
+              <p className="text-red-500 text-sm mb-3">{errors.email}</p>
+            )}
+          </div>
+
+          <div className="md:col-span-2">
+            <input
+              type="text"
+              name="subject"
+              placeholder="Subject"
+              required
+              className="w-full mb-4 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition"
+              value={formData.subject || ""}
+              onChange={handleChange}
+            />
+            {errors.subject && (
+              <p className="text-red-500 text-sm mb-3">{errors.subject}</p>
+            )}
+          </div>
+
           <textarea
             name="message"
-            placeholder="Message"
+            placeholder="Message (optional)"
             rows="6"
             maxLength="2000"
             className="w-full md:col-span-2 mb-6 p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition resize-none"
@@ -177,14 +287,14 @@ const ContactForm = () => {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           type="submit"
-          className="bg-indigo-600 text-white font-medium py-3 px-8 rounded-full hover:bg-indigo-700 transition duration-300 disabled:opacity-50"
+          className="bg-indigo-600 text-white font-medium py-3 px-8 rounded-2xl hover:bg-indigo-700 transition duration-300 disabled:opacity-50"
           disabled={status === "sending"}
         >
           {status === "sending" ? "Sending..." : "Send A Message"}
         </motion.button>
         {status === "sent" && (
           <p className="mt-4 text-green-600 font-medium">
-            Message Sent Successfully! ✅
+            Message Sent Successfully! 
           </p>
         )}
       </form>

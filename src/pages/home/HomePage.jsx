@@ -1,56 +1,25 @@
 import React, { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import WhyChooseSection from "../components/ui/WhyChoose";
-import PartnersSupporters from "../components/ui/ServiceComponents";
-import TestimonialSection from "../components/ui/TestimonialSection";
+import WhyChooseSection from "../../components/ui/WhyChoose.jsx";
+import PartnersSupporters from "../../components/ui/ExecutivePartners.jsx";
+import TestimonialSection from "../../components/ui/TestimonialSection.jsx";
 import { MdOutlineArrowOutward } from "react-icons/md";
 import { IoIosArrowDroprightCircle } from "react-icons/io";
+import { motion } from "framer-motion";
+import DesignShowcase from "./design.jsx";
 
 // PrimaryButton Component with Diamond Icon and Hover Effect
 const PrimaryButton = ({ children, href = "#", classes = "" }) => (
   <a
     href={href}
-    className={`elementor-button bg-theme-primary text-theme-light px-8 py-4 rounded-full flex items-center justify-center space-x-2 
+    className={`elementor-button bg-theme-primary text-theme-light px-8 py-4 rounded-3xl flex items-center justify-center space-x-2 
         hover:bg-indigo-700 transition duration-300 font-medium 
         hover:scale-[1.02] transform transition-transform ease-out ${classes}`}
   >
     <i className="fas fa-gem"></i>
     <span>{children}</span>
   </a>
-);
-
-const ServiceCard = ({ title, description, imgSrc, href = "#" }) => (
-  <div
-    className="bg-white p-8 space-y-6 shadow-xl rounded-2xl transform transition duration-500 hover:shadow-2xl hover:scale-[1.02] cursor-pointer"
-    data-aos="fade-up"
-    data-aos-duration="800"
-  >
-    <div className="flex justify-between items-start">
-      <h3 className="text-xl font-bold text-theme-dark">
-        <a href={href} className="hover:text-theme-primary transition">
-          {title}
-        </a>
-      </h3>
-      <a
-        href={href}
-        className="flex-shrink-0 bg-theme-primary p-2 rounded-full text-white"
-      >
-        <i className="fas fa-arrow-up-right-from-square text-sm"></i>
-      </a>
-    </div>
-    <div className="border-t border-gray-200 pt-4">
-      <p className="text-gray-600 text-sm">{description}</p>
-    </div>
-    <div className="overflow-hidden rounded-lg">
-      <img
-        loading="lazy"
-        src={imgSrc}
-        alt={`${title} Service`}
-        className="w-full h-auto transition duration-500 hover:scale-105"
-      />
-    </div>
-  </div>
 );
 
 const HomePage = () => {
@@ -107,6 +76,51 @@ const HomePage = () => {
         "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/service-img-6.jpg",
     },
   ];
+  const ServiceIcon = () => (
+    <div className="p-3 rounded-2xl bg-[#5D56F1] text-white shadow-md">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="22"
+        height="23"
+        viewBox="0 0 22 23"
+        fill="currentColor"
+        className="h-5 w-5"
+      >
+        <path d="M18.188 6.96511L2.88596 22.2671L0.37207 19.7532L15.6723 4.45122H2.18726V0.895508H21.7437V20.4519H18.188V6.96511Z" />
+      </svg>
+    </div>
+  );
+
+  // --- Service Card ---
+  const ServiceCard = ({ title, description, imgSrc, delay }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 60 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: delay / 1000 }}
+      viewport={{ once: true }}
+      whileHover={{
+        scale: 1.05,
+        boxShadow: "0px 15px 25px rgba(93, 86, 241, 0.25)",
+      }}
+      className="p-6 bg-white rounded-xl border border-gray-100 cursor-pointer overflow-hidden"
+    >
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="text-xl font-bold text-gray-900 hover:text-indigo-600 transition">
+          {title}
+        </h3>
+        <ServiceIcon />
+      </div>
+      <div className="w-full h-px bg-gray-200 mb-4"></div>
+      <p className="text-gray-600 mb-4 text-sm">{description}</p>
+      <motion.img
+        src={imgSrc}
+        alt={title}
+        className="w-full h-52 object-cover rounded-lg"
+        whileHover={{ scale: 1.05 }}
+        transition={{ duration: 0.4 }}
+      />
+    </motion.div>
+  );
 
   const portfolioItems = [
     {
@@ -140,24 +154,6 @@ const HomePage = () => {
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       imgSrc:
         "https://demo.awaikenthemes.com/weebix/wp-content/uploads/2024/04/works-img-3.jpg",
-    },
-  ];
-
-  const whyChooseUs = [
-    {
-      title: "Innovation",
-      description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
-    },
-    {
-      title: "Quality-Focused",
-      description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
-    },
-    {
-      title: "Value For Money",
-      description:
-        "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium.",
     },
   ];
 
@@ -204,7 +200,7 @@ const HomePage = () => {
             <PrimaryButton href="/contact-us">Free Consultation</PrimaryButton>
             <a
               href="/services"
-              className="elementor-button bg-white text-theme-primary px-8 py-4 rounded-full flex items-center justify-center space-x-2 hover:bg-gray-100 transition duration-300 font-medium"
+              className="elementor-button bg-white text-theme-primary px-8 py-4 rounded-3xl flex items-center justify-center space-x-2 hover:bg-gray-100 transition duration-300 font-medium"
             >
               <i className="fas fa-arrow-right"></i>
               <span>View Services</span>
@@ -214,8 +210,17 @@ const HomePage = () => {
       </section>
 
       {/* About Section */}
-      <section className="container py-24 bg-white">
-        <div className="container mx-auto px-4">
+      <section className="relative container py-24 bg-white overflow-hidden">
+        {/* Animated Background Circles / Dots */}
+        <div className="absolute inset-0 pointer-events-none">
+          <span className="absolute w-32 h-32 bg-theme-primary/10 rounded-full animate-float-slow top-10 left-10"></span>
+          <span className="absolute w-16 h-16 bg-theme-primary/20 rounded-full animate-float-medium bottom-40 right-16"></span>
+          <span className="absolute w-20 h-20 bg-indigo-300/30 rounded-full animate-float-fast top-1/3 right-1/3"></span>
+          <span className="absolute w-3 h-3 bg-theme-primary/30 rounded-full animate-pulse top-12 right-24"></span>
+          <span className="absolute w-2 h-2 bg-theme-primary/40 rounded-full animate-pulse bottom-10 left-1/4"></span>
+        </div>
+
+        <div className="relative container mx-auto px-4">
           <div className="text-center mb-16" data-aos="fade-down">
             <h4 className="text-theme-primary font-medium mb-2">
               About Company
@@ -224,6 +229,7 @@ const HomePage = () => {
               Websites that tell your brand's story
             </h2>
           </div>
+
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div className="relative" data-aos="fade-right">
               <img
@@ -240,23 +246,33 @@ const HomePage = () => {
               </div>
             </div>
             <div className="space-y-6" data-aos="fade-left">
+              <h1>
+                Our Specialized Teams Lead the Product Design and Development.
+              </h1>
+              <p className="text-gray-600">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Laboriosam quasi fuga aliquam optio vero fugiat maxime
+                distinctio corrupti, ipsam iure eius quae dignissimos, minus
+                nihil soluta officia officiis tenetur quisquam ea animi! Maxime
+                nihil voluptatem aut sed earum et voluptatum, non temporibus
+                deleniti iure hic quia aliquid ea, necessitatibus tenetur.
+              </p>
               <p className="text-gray-600">
                 Sed ut perspiciatis unde omnis iste natus error sit voluptatem
-                accusantium , totam rem aperiam, eaque ipsa quae ab illo
-                inventore et quasi architecto beatae vitae dicta sunt explicabo.
-                Nemo enim ipsam voluptatem quia voluptas sit.
+                accusantium...
+              </p>
+              <p className="text-gray-600">
+                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Consequuntur quam nesciunt voluptates quos atque et ut velit, id
+                laborum? Omnis et nisi provident quos fugit mollitia molestias
+                laborum harum autem.
               </p>
               <p className="text-gray-600">
                 totam rem aperiam, eaque ipsa quae ab illo inventore et quasi
-                architecto beatae vitae dicta sunt explicabo. sed quia
-                consequuntur magni dolores eos qui ratione voluptatem sequi
-                nesciunt.
+                architecto...
               </p>
               <p className="text-gray-600">
-                At vero eos et accusamus et iusto odio dignissimos ducimus qui
-                blanditiis praesentium voluptatum deleniti cupiditate non
-                provident, similique sunt in culpa qui officia deserunt mollitia
-                animi, id est laborum et dolorum fuga.
+                At vero eos et accusamus et iusto odio dignissimos ducimus...
               </p>
 
               <div className="grid grid-cols-2 gap-x-4 gap-y-2">
@@ -296,7 +312,7 @@ const HomePage = () => {
       </section>
 
       {/* Services Section */}
-      <section className="container py-24 bg-gray-50">
+      <section className="container">
         <div className="container mx-auto px-4">
           <div
             className="flex flex-col md:flex-row justify-between items-center mb-16"
@@ -327,64 +343,16 @@ const HomePage = () => {
           </div>
         </div>
       </section>
-
-      {/* Portfolio Section */}
-      <section className="container py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div
-            className="flex flex-col md:flex-row justify-between items-center mb-16"
-            data-aos="fade-down"
-          >
-            <div>
-              <h4 className="text-theme-primary font-medium mb-2">Our Works</h4>
-              <h2 className="text-4xl md:text-5xl font-bold text-theme-dark">
-                Excellence from concept to completion
-              </h2>
-            </div>
-            <div className="mt-6 md:mt-0">
-              <PrimaryButton href="/portfolios">All Portfolio</PrimaryButton>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {portfolioItems.map((item, index) => (
-              <article
-                key={index}
-                className="awaiken-portfolio-grid-item group overflow-hidden rounded-lg shadow-lg"
-                data-aos="zoom-in-up"
-                data-aos-delay={index * 150}
-              >
-                <a href="#">
-                  <img
-                    loading="lazy"
-                    src={item.imgSrc}
-                    alt={item.title}
-                    className="w-full h-auto transition duration-500 transform group-hover:scale-105"
-                  />
-                </a>
-                <div className="p-6 bg-gray-50">
-                  <span className="text-sm text-theme-primary font-medium">
-                    {item.category}
-                  </span>
-                  <h4 className="text-2xl font-bold text-theme-dark mt-1 group-hover:text-theme-primary transition">
-                    <a href="#">{item.title}</a>
-                  </h4>
-                  <p className="text-gray-600 mt-2">{item.excerpt}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Why Choose Us Section */}
-      <section className=" py-20 bg-gray-50 ">
+      <section>
         <WhyChooseSection />
+      </section>
+      {/* Portfolio Section */}
+      <section className="container">
+        <DesignShowcase />
       </section>
       <section>
         <PartnersSupporters />
-      </section>
-      <section>
-        <TestimonialSection />
       </section>
     </>
   );

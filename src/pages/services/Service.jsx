@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import PartnersSupporters from "../../components/ui/ServiceComponents";
+import PartnersSupporters from "../../components/ui/ExecutivePartners";
 import WhyChooseSection from "../../components/ui/WhyChoose";
 import TestimonialSection from "../../components/ui/TestimonialSection";
+import ProcessSection from "./Process";
 
 const ServiceIcon = () => (
-  <div className="p-3 rounded-full bg-[#5D56F1] text-white shadow-md">
+  <div className="p-3 rounded-2xl bg-[#5D56F1] text-white shadow-md">
     <svg
       xmlns="http://www.w3.org/2000/svg"
       width="22"
@@ -50,58 +51,7 @@ const ServiceCard = ({ title, description, imgSrc, delay }) => (
   </motion.div>
 );
 
-// --- Stats Counter ---
-const StatCard = ({
-  value,
-  label,
-  duration,
-  styleClass,
-  isCurrency = false,
-  isHash = false,
-}) => {
-  const [count, setCount] = useState(0);
 
-  useEffect(() => {
-    let start = 0;
-    const end = parseInt(value, 10);
-    const step = end / (duration / 16);
-    if (count === end) return;
-
-    const counter = setInterval(() => {
-      start += step;
-      if (start > end) {
-        start = end;
-        clearInterval(counter);
-      }
-      setCount(Math.ceil(start));
-    }, 16);
-    return () => clearInterval(counter);
-  }, [value, duration, count]);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
-      className={`p-8 rounded-xl text-center shadow-lg ${styleClass}`}
-    >
-      <div className="text-6xl font-extrabold text-indigo-600 mb-2">
-        {count}
-        {label.includes("Global Clients") && (
-          <span className="text-3xl font-normal">+</span>
-        )}
-        {isCurrency && (
-          <span className="align-top text-3xl font-normal">$</span>
-        )}
-        {isHash && <span className="align-top text-3xl font-normal">#</span>}
-      </div>
-      <h3 className="text-xl font-semibold text-gray-700">
-        {label.replace("+ Million $", "").trim()}
-      </h3>
-    </motion.div>
-  );
-};
 
 // --- Data ---
 const serviceItems = [
@@ -207,7 +157,7 @@ const Services = () => {
       </header>
 
       {/* ===== Services Grid ===== */}
-      <section className="py-2 bg-white relative">
+      <section className="py-10 bg-white relative">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -236,23 +186,11 @@ const Services = () => {
       >
         <PartnersSupporters />
       </motion.section>
+      <section>
+        <ProcessSection/>
+      </section>
 
-      <motion.section
-        initial={{ opacity: 0, y: 80 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <WhyChooseSection />
-      </motion.section>
 
-      <motion.section
-        className="py-20 lg:py-28 bg-white"
-        initial={{ opacity: 0, y: 80 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-      >
-        <TestimonialSection />
-      </motion.section>
     </div>
   );
 };

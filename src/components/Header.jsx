@@ -29,18 +29,12 @@ const NavItem = ({ title, href, children, isMobile, closeMenu }) => {
   }, []);
 
   const getTitleClass = () => {
-    // Tailwind's JIT mode needs full class names, so we use inline style for color
-    // and reserve classes for hover/layout.
     if (isMobile) {
-      // Mobile items get a bolder font when active
       return `text-gray-800 hover:text-gray-900 hover:bg-gray-100/50 ${isActive ? 'font-bold' : ''}`;
     } else {
-      // Desktop items are just font-medium by default
       return "text-gray-800 hover:text-gray-900 font-medium";
     }
   };
-
-  // If it's a non-dropdown item, render a Link directly for seamless navigation
   if (!hasDropdown && href) {
     return (
       <li className={`${isMobile ? "w-full" : ""}`}>
@@ -56,8 +50,6 @@ const NavItem = ({ title, href, children, isMobile, closeMenu }) => {
       </li>
     );
   }
-
-  // If it's a dropdown item, render a Button
   return (
     <li ref={dropdownRef} className={`relative ${isMobile ? "w-full" : ""}`}>
       <button
@@ -69,7 +61,6 @@ const NavItem = ({ title, href, children, isMobile, closeMenu }) => {
           }
         }}
         className={`flex items-center justify-between w-full transition duration-150 p-2 lg:p-0 ${getTitleClass()}`}
-        // Apply purple color conditionally to the dropdown title (e.g., Services) if a child is active
         style={!isMobile && isActive ? { color: purpleColor } : {}}
       >
         <span>{title}</span>
@@ -99,7 +90,6 @@ const NavItem = ({ title, href, children, isMobile, closeMenu }) => {
                   to={child.href}
                   onClick={isMobile ? closeMenu : null}
                   className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition duration-150"
-                  // Apply purple color and bold to the active dropdown item
                   style={childIsActive ? { color: purpleColor, fontWeight: '600' } : {}}
                 >
                   {child.label}
@@ -115,13 +105,11 @@ const NavItem = ({ title, href, children, isMobile, closeMenu }) => {
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation(); // Get the current location object
+  const location = useLocation(); 
   const currentPath = location.pathname;
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
   const closeMenu = () => setIsMenuOpen(false);
 
-  // Helper function to get the link class for simple <Link> items
   const getLinkStyle = (path) => {
     return currentPath === path ? { color: purpleColor } : {};
   };
@@ -180,7 +168,7 @@ const Header = () => {
              <Link
               to="/contact"
               className="text-gray-800 hover:text-gray-900 font-medium"
-              style={getLinkStyle("/contact")} // 3. Apply active color
+              style={getLinkStyle("/contact")} 
             >
               Contact
             </Link>
